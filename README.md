@@ -59,51 +59,6 @@ A fully local, modular framework that ingests your documents, indexes them in We
    ```
 3. Acces dashboard at: http://localhost:8501
 
-## Setup
-
-1. **Clone the repository**
-   ```bash
-   git clone <your-repo>
-   cd local-rag-demo
-   ```
-   
-2.  **Create a virtual environment and install dependencies**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-   
-3. **Download the LLM model**
-   ```bash   
-   chmod +x scripts/download_model.sh
-   ./scripts/download_model.sh
-   ```
-   
-4. **Start Weaviate with Docker**
-   ```bash
-   cd docker
-   docker-compose up -d
-   cd ..
-   ```
-
-5. **Ingest your documents**
-   ```bash
-   python scripts/ingest_docs.py --input data/raw --reset
-   ```
-6. **Run the API**
-   ```bash
-   uvicorn app.api.main:app --reload
-   ```
-   Then POST a question to http://localhost:8000/ask with 
-   JSON {"question": "..."}
-   
-7. **Or use the pipeline directly**
-   ```python
-   from app.rag.pipeline import question_answer
-   answer, docs = question_answer("Your question?")
-   print(answer)
-   ```
 
 ## Configuration
 
