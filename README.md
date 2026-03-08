@@ -15,15 +15,15 @@ A fully local, modular framework that ingests your documents, indexes them in We
 ```text
 
 ├── app/
-│ ├── api/ # FastAPI endpoints
-│ ├── rag/ # RAG pipeline (embeddings, retriever, generator)
-│ └── ingestion/ # Document loading, chunking, indexing
-├── scripts/ # Utility scripts (ingest, download model)
-├── docker/ # Docker Compose for Weaviate
-├── data/ # Raw and processed documents
-├── models/ # LLM model files
-├── tests/ # (future)
-├── .env # Environment variables
+│ ├── api/               # FastAPI endpoints
+│ ├── rag/               # RAG pipeline (embeddings, retriever, generator)
+│ └── ingestion/         # Document loading, chunking, indexing
+├── scripts/             # Utility scripts (ingest, download model)
+├── docker/              # Docker Compose for Weaviate
+├── data/                # Raw and processed documents
+├── models/              # LLM model files
+├── tests/               # (future)
+├── .env                 # Environment variables
 ├── requirements.txt
 └── README.md
 
