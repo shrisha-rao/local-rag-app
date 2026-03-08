@@ -1,6 +1,7 @@
 import json
 from typing import List, Tuple, Dict, Any
 import logging
+import numpy as np
 from unstructured.partition.json import partition_json
 from unstructured.chunking.title import chunk_by_title
 from unstructured.documents.elements import DataSourceMetadata
