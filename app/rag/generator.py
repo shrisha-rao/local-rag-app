@@ -1,26 +1,25 @@
-from langchain.llms import LlamaCpp
-from langchain.callbacks.manager import CallbackManager
-from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
+try:
+    # Newer versions (langchain-ollama)
+    from langchain_ollama import OllamaLLM as Ollama
+except ImportError:
+    # Fallback to older community version
+    from langchain_community.llms import Ollama
+
 from app.config import settings
 
 _llm = None
 
 
 def get_llm():
+    """Get or create Ollama LLM instance (non‑chat version)."""
     global _llm
     if _llm is not None:
         return _llm
 
-    callback_manager = CallbackManager([StreamingStdOutCallbackHandler()
-                                        ]) if settings.llm_verbose else None
-
-    _llm = LlamaCpp(
-        model_path=settings.llm_model_path,
-        n_gpu_layers=settings.llm_n_gpu_layers,
-        n_batch=settings.llm_n_batch,
-        n_ctx=settings.llm_n_ctx,
-        f16_kv=settings.llm_f16_kv,
-        callback_manager=callback_manager,
-        verbose=settings.llm_verbose,
+    _llm = Ollama(
+        base_url=settings.ollama_base_url,
+        model=settings.ollama_model,
+        temperature=settings.ollama_temperature,
+        num_ctx=settings.ollama_num_ctx,
     )
     return _llm
